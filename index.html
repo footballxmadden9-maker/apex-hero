@@ -3569,7 +3569,11 @@
 
       // Spring-damped cinematic follow camera with velocity look-ahead & dynamic zoom
       const speed = Math.hypot(player.vx, player.vy);
-      cam.tzoom = clamp(1.04 - speed * 0.00024 - (player.y < 290 ? 0.12 : 0), 0.72, 1.06);
+      // Mobile landscape camera: zoom in so the action fills the shorter phone viewport.
+      const compactTouchScreen = window.matchMedia('(pointer: coarse) and (max-width: 950px)').matches;
+      cam.tzoom = compactTouchScreen
+        ? clamp(1.34 - speed * 0.00016 - (player.y < 290 ? 0.06 : 0), 1.02, 1.38)
+        : clamp(1.04 - speed * 0.00024 - (player.y < 290 ? 0.12 : 0), 0.72, 1.06);
       cam.zoom = lerp(cam.zoom, cam.tzoom, rawDt * 3.8);
       cam.tx = player.x + player.vx * 0.18;
       cam.ty = Math.min(player.y - 42, GROUND_Y - 190);
