@@ -3641,7 +3641,7 @@
       // Keep the hero clearly visible on short landscape phone screens. The old
       // near-1.0 zoom left too much empty world around the player on mobile.
       cam.tzoom = mobileLandscape
-        ? ? clamp(0.88 - speed * 0.00005, 0.78, 0.92)
+        ? clamp(0.88 - speed * 0.00005, 0.78, 0.92)
         : compactTouchScreen
           ? clamp(1.02 - speed * 0.00010 - (player.y < 290 ? 0.03 : 0), 0.88, 1.04)
           : clamp(1.04 - speed * 0.00024 - (player.y < 290 ? 0.12 : 0), 0.72, 1.06);
